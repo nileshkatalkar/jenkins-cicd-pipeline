@@ -64,7 +64,8 @@ Developer ─► GitHub (Webhook) ─► Jenkins Controller ─► Labeled Linux
 ### Phase 2 — Configure Credentials, Shared Library & Webhook
 
 1. Add credentials in **Manage Jenkins → Credentials**:
-   - `registry-creds` (Username/Password for Docker Hub / GHCR / private registry)
+   - `dockerhub-creds` (Username/Password or Personal Access Token for Docker Hub) — used by the default `docker.io/nileshkatalkar` registry
+   - `registry-creds` (optional Username/Password for a local/private registry such as `127.0.0.1:5001` or GHCR)
    - `kubeconfig-lab` (Secret file for target cluster)
    - `github-webhook-secret` (Secret text)
 2. Register the local [`vars/`](./vars/) in **Manage Jenkins → System → Global Trusted Pipeline Libraries** as `devops-shared-lib`.
@@ -79,6 +80,7 @@ Developer ─► GitHub (Webhook) ─► Jenkins Controller ─► Labeled Linux
    ```bash
    kubectl apply -f k8s/
    ```
+   The manifest bootstraps `docker.io/nileshkatalkar/jenkins-demo-app:latest`; each pipeline run then replaces it with an immutable commit-SHA tag. To use a different account, change the `REGISTRY` parameter and the manifest image accordingly.
 2. Push a commit to trigger the pipeline or run **Build with Parameters** (`TARGET_ENV=staging`).
 3. Verify each stage:
    - `pytest` runs unit tests cleanly

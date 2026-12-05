@@ -12,11 +12,12 @@ pipeline {
   parameters {
     choice(name: 'TARGET_ENV', choices: ['staging', 'production'], description: 'Deployment target')
     booleanParam(name: 'RUN_SONAR', defaultValue: false, description: 'Enable SonarQube static analysis')
-    string(name: 'REGISTRY', defaultValue: 'localhost:5001', description: 'Image registry (use ghcr.io/your-org for GHCR)')
+    string(name: 'REGISTRY', defaultValue: 'docker.io/nileshkatalkar', description: 'Registry/namespace for the image (e.g. docker.io/your-user, ghcr.io/your-org, or 127.0.0.1:5001)')
   }
 
   environment {
-    REGISTRY      = "${params.REGISTRY ?: 'localhost:5001'}"
+    REGISTRY      = "${params.REGISTRY ?: 'docker.io/nileshkatalkar'}"
+    REGISTRY_HOST = "${(params.REGISTRY ?: 'docker.io/nileshkatalkar').split('/')[0]}"
     IMAGE_NAME    = 'jenkins-demo-app'
     SHORT_SHA     = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'}"
     IMAGE         = "${REGISTRY}/${IMAGE_NAME}:${SHORT_SHA}"
@@ -84,9 +85,9 @@ pipeline {
 
     stage('Publish Image') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'registry-creds', usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
           sh '''
-            echo "$REG_PASS" | docker login "$REGISTRY" -u "$REG_USER" --password-stdin
+            echo "$REG_PASS" | docker login "$REGISTRY_HOST" -u "$REG_USER" --password-stdin
             docker push "$IMAGE"
           '''
         }
@@ -135,7 +136,7 @@ pipeline {
       echo "FAILED: Stage failure for ${IMAGE}. Check console output and kubectl events."
     }
     always {
-      sh 'docker logout "$REGISTRY" || true'
+      sh 'docker logout "$REGISTRY_HOST" || true'
       cleanWs()
     }
   }

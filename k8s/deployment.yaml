@@ -16,7 +16,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: app
-          image: jenkins-demo-app:local
+          image: docker.io/nileshkatalkar/jenkins-demo-app:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
