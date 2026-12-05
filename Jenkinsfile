@@ -88,7 +88,13 @@ pipeline {
         withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
           sh '''
             echo "$REG_PASS" | docker login "$REGISTRY_HOST" -u "$REG_USER" --password-stdin
-            docker push "$IMAGE"
+            ok=0
+            for i in 1 2 3; do
+              if docker push "$IMAGE"; then ok=1; break; fi
+              echo "docker push attempt $i failed; retrying in 5s"
+              sleep 5
+            done
+            test "$ok" = "1"
           '''
         }
       }
