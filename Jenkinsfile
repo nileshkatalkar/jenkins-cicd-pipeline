@@ -12,10 +12,11 @@ pipeline {
   parameters {
     choice(name: 'TARGET_ENV', choices: ['staging', 'production'], description: 'Deployment target')
     booleanParam(name: 'RUN_SONAR', defaultValue: false, description: 'Enable SonarQube static analysis')
+    string(name: 'REGISTRY', defaultValue: 'localhost:5001', description: 'Image registry (use ghcr.io/your-org for GHCR)')
   }
 
   environment {
-    REGISTRY      = 'ghcr.io/your-org'
+    REGISTRY      = "${params.REGISTRY ?: 'localhost:5001'}"
     IMAGE_NAME    = 'jenkins-demo-app'
     SHORT_SHA     = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'}"
     IMAGE         = "${REGISTRY}/${IMAGE_NAME}:${SHORT_SHA}"

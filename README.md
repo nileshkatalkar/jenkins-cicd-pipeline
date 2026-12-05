@@ -67,8 +67,8 @@ Developer ─► GitHub (Webhook) ─► Jenkins Controller ─► Labeled Linux
    - `registry-creds` (Username/Password for Docker Hub / GHCR / private registry)
    - `kubeconfig-lab` (Secret file for target cluster)
    - `github-webhook-secret` (Secret text)
-2. Register the local [`shared-library/`](./shared-library/) in **Manage Jenkins → System → Global Trusted Pipeline Libraries** as `devops-shared-lib`.
-3. Create a **Multibranch Pipeline** or **Pipeline from SCM** job pointing to `project-03-jenkins-cicd-pipeline/Jenkinsfile`.
+2. Register the local [`vars/`](./vars/) in **Manage Jenkins → System → Global Trusted Pipeline Libraries** as `devops-shared-lib`.
+3. Create a **Multibranch Pipeline** or **Pipeline from SCM** job pointing to the repo-root `Jenkinsfile`.
 4. Configure a GitHub Webhook (`https://YOUR_PROXY/github-webhook/`) with the webhook secret.
 
 ---

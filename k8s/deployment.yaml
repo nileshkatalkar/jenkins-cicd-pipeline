@@ -16,7 +16,8 @@ spec:
         runAsNonRoot: true
       containers:
         - name: app
-          image: ghcr.io/your-org/jenkins-demo-app:v1
+          image: jenkins-demo-app:local
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           readinessProbe:

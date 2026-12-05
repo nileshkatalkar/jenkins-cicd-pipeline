@@ -25,6 +25,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.agent
+    image: jenkins-agent-lab:latest
     container_name: jenkins-agent-linux
     restart: unless-stopped
     profiles: ["agent"]
@@ -36,6 +37,10 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - agent_workdir:/home/jenkins/agent
+    # Docker Desktop exposes the socket as root:root 0660; root group (gid 0)
+    # lets the non-root "jenkins" agent user talk to the Docker daemon.
+    group_add:
+      - "0"
     depends_on:
       - jenkins
 

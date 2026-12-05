@@ -2,5 +2,21 @@ exit-code: 1
 severity:
   - HIGH
   - CRITICAL
-ignore-unfixed: true
 timeout: 5m0s
+
+scan:
+  scanners:
+    - vuln
+    - secret
+  # Never scan local virtualenvs or Python bytecode caches
+  skip-dirs:
+    - "**/.venv"
+    - "**/venv"
+    - "**/__pycache__"
+    - "**/.pytest_cache"
+  skip-files:
+    - "**/*.pyc"
+
+vulnerability:
+  # Only fail on vulnerabilities that actually have a fix available
+  ignore-unfixed: true
