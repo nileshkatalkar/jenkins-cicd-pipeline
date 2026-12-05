@@ -15,6 +15,10 @@ Design and operate an enterprise-style **Jenkins** CI/CD pipeline on Ubuntu Linu
 - Automated Testing (`pytest`), Code Quality (SonarQube Quality Gate) & Security Scanning (Trivy)
 - Kubernetes Rollouts, Smoke Testing, Safe Replay & Rollback
 
+> **New to this project?** Follow the hands-on
+> [`docs/from-scratch-walkthrough.md`](./docs/from-scratch-walkthrough.md) — it rebuilds
+> everything step by step on Windows + Docker Desktop, with checkpoints and troubleshooting.
+
 ---
 
 ## Target Architecture
